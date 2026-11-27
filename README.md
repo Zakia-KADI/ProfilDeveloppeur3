@@ -44,3 +44,11 @@ les informations de contact.
 J'ai choisi de gérer cet état directement dans le composable
 ContactSection(), car il concerne uniquement cette section
 et n'a pas d'impact sur le reste de l'application.
+
+### Fonctionnalité 6 - Création du ViewModel
+
+J'ai créé un ViewModel afin de séparer la gestion de l'état
+de l'affichage de l'interface.
+
+Le ViewModel gère la recherche, les favoris, le filtre
+et la liste des projets affichés.

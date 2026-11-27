@@ -20,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.profildveloppeur.ui.theme.ProfilDéveloppeurTheme
 
 data class ProjetUi(
@@ -71,6 +71,7 @@ class MainActivity : ComponentActivity() {
             ProfilDéveloppeurTheme {
 
                 val context = LocalContext.current
+                val profilViewModel: ProfilViewModel = viewModel()
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize()
@@ -89,6 +90,13 @@ class MainActivity : ComponentActivity() {
                             "Git / GitHub"
                         ),
                         email = "z.kadi@myskolae.fr",
+                        projets = profilViewModel.filteredProjets,
+                        searchQuery = profilViewModel.searchQuery,
+                        onSearchQueryChange = profilViewModel::onSearchQueryChange,
+                        showOnlyFavorites = profilViewModel.showOnlyFavorites,
+                        onToggleFavoriteFilter = profilViewModel::onToggleFavoriteFilter,
+                        favoriteProjectIds = profilViewModel.favoriteProjectIds,
+                        onFavoriteClick = profilViewModel::onFavoriteClick,
                         onContactClick = {
                             val intent = Intent(Intent.ACTION_SENDTO).apply {
                                 data = Uri.parse("mailto:z.kadi@myskolae.fr")
@@ -136,48 +144,14 @@ fun ProfilScreen(
     email: String,
     onContactClick: () -> Unit,
     modifier: Modifier = Modifier,
-    projets: List<ProjetUi> = sampleProjets()
+    projets: List<ProjetUi> = sampleProjets(),
+    searchQuery: String = "",
+    onSearchQueryChange: (String) -> Unit = {},
+    showOnlyFavorites: Boolean = false,
+    onToggleFavoriteFilter: () -> Unit = {},
+    favoriteProjectIds: List<Int> = emptyList(),
+    onFavoriteClick: (Int) -> Unit = {}
 ) {
-    var searchQuery by rememberSaveable {
-        mutableStateOf("")
-    }
-
-    var favoriteProjectIds by rememberSaveable {
-        mutableStateOf(arrayListOf<Int>())
-    }
-
-    var showOnlyFavorites by rememberSaveable {
-        mutableStateOf(false)
-    }
-
-    fun toggleFavorite(projectId: Int) {
-        favoriteProjectIds = if (favoriteProjectIds.contains(projectId)) {
-            ArrayList(favoriteProjectIds - projectId)
-        } else {
-            ArrayList(favoriteProjectIds + projectId)
-        }
-    }
-
-    val filteredProjets = remember(
-        projets,
-        searchQuery,
-        showOnlyFavorites,
-        favoriteProjectIds
-    ) {
-        projets.filter { projet ->
-
-            val matchesSearch =
-                projet.titre.contains(searchQuery, ignoreCase = true) ||
-                        projet.technologies.contains(searchQuery, ignoreCase = true) ||
-                        projet.description.contains(searchQuery, ignoreCase = true)
-
-            val matchesFavorites =
-                !showOnlyFavorites || favoriteProjectIds.contains(projet.id)
-
-            matchesSearch && matchesFavorites
-        }
-    }
-
     Surface(
         modifier = modifier.fillMaxSize(),
         color = MaterialTheme.colorScheme.background
@@ -215,9 +189,7 @@ fun ProfilScreen(
             item {
                 OutlinedTextField(
                     value = searchQuery,
-                    onValueChange = { newValue ->
-                        searchQuery = newValue
-                    },
+                    onValueChange = onSearchQueryChange,
                     label = {
                         Text(text = "Rechercher un projet")
                     },
@@ -239,8 +211,8 @@ fun ProfilScreen(
 
                     Switch(
                         checked = showOnlyFavorites,
-                        onCheckedChange = { newValue ->
-                            showOnlyFavorites = newValue
+                        onCheckedChange = {
+                            onToggleFavoriteFilter()
                         }
                     )
                 }
@@ -248,10 +220,10 @@ fun ProfilScreen(
 
             item {
                 Text(
-                    text = if (filteredProjets.size > 1) {
-                        "${filteredProjets.size} projets affichés"
+                    text = if (projets.size > 1) {
+                        "${projets.size} projets affichés"
                     } else {
-                        "${filteredProjets.size} projet affiché"
+                        "${projets.size} projet affiché"
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.secondary
@@ -259,14 +231,14 @@ fun ProfilScreen(
             }
 
             items(
-                items = filteredProjets,
+                items = projets,
                 key = { projet -> projet.id }
             ) { projet ->
                 ProjetCard(
                     projet = projet,
                     isFavorite = favoriteProjectIds.contains(projet.id),
                     onFavoriteClick = {
-                        toggleFavorite(projet.id)
+                        onFavoriteClick(projet.id)
                     }
                 )
             }
