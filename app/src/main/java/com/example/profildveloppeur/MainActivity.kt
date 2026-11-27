@@ -1,9 +1,6 @@
 package com.example.profildveloppeur
 
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -17,7 +14,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,11 +21,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.profildveloppeur.ui.theme.ProfilDéveloppeurTheme
 
 data class ProjetUi(
@@ -70,50 +64,11 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             ProfilDéveloppeurTheme {
-
-                val context = LocalContext.current
-                val profilViewModel: ProfilViewModel = viewModel()
-                val uiState by profilViewModel.uiState.collectAsState()
-
                 Scaffold(
                     modifier = Modifier.fillMaxSize()
                 ) { innerPadding ->
 
-                    ProfilScreen(
-                        nom = "Zakia Kadi",
-                        role = "Développeuse junior",
-                        description = "Étudiante en informatique, passionnée par le développement logiciel, les applications mobiles et les systèmes d'information.",
-                        competences = listOf(
-                            "Java",
-                            "Kotlin",
-                            "Python",
-                            "SQL",
-                            "HTML / CSS",
-                            "Git / GitHub"
-                        ),
-                        email = "z.kadi@myskolae.fr",
-                        projets = uiState.filteredProjets,
-                        searchQuery = uiState.searchQuery,
-                        showOnlyFavorites = uiState.showOnlyFavorites,
-                        favoriteProjectIds = uiState.favoriteProjectIds,
-                        onSearchQueryChange = profilViewModel::onSearchQueryChange,
-                        onToggleFavoriteFilter = profilViewModel::onToggleFavoriteFilter,
-                        onFavoriteClick = profilViewModel::onFavoriteClick,
-                        onContactClick = {
-                            val intent = Intent(Intent.ACTION_SENDTO).apply {
-                                data = Uri.parse("mailto:z.kadi@myskolae.fr")
-                            }
-
-                            try {
-                                context.startActivity(intent)
-                            } catch (e: android.content.ActivityNotFoundException) {
-                                Toast.makeText(
-                                    context,
-                                    "Aucune application de messagerie disponible",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
-                        },
+                    ProfilContainer(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

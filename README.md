@@ -73,3 +73,28 @@ et un StateFlow public pour permettre à l'interface de l'observer.
 
 Grâce à collectAsState(), l'interface est informée des
 changements d'état et se met à jour automatiquement.
+
+### Fonctionnalité 9 - State Hoisting
+
+J'ai rendu le composable ProfilScreen stateless en déplaçant
+la gestion des états principaux dans le ViewModel.
+
+ProfilScreen reçoit les données à afficher et les callbacks
+permettant de transmettre les actions de l'utilisateur.
+
+Cette séparation rend l'écran réutilisable et indépendant
+du ViewModel.
+
+L'état de visibilité du contact reste local dans ContactSection.
+
+### Fonctionnalité 10 - Création du Container
+
+J'ai créé un composable ProfilContainer pour faire le lien
+entre le ViewModel et ProfilScreen.
+
+Le Container récupère le ViewModel, observe le StateFlow
+avec collectAsState() et transmet les données et les callbacks
+à ProfilScreen.
+
+Cette séparation permet de simplifier MainActivity
+et de conserver un écran indépendant du ViewModel.
