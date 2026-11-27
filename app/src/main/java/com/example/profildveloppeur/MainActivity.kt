@@ -246,6 +246,18 @@ fun ProfilScreen(
                 }
             }
 
+            item {
+                Text(
+                    text = if (filteredProjets.size > 1) {
+                        "${filteredProjets.size} projets affichés"
+                    } else {
+                        "${filteredProjets.size} projet affiché"
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.secondary
+                )
+            }
+
             items(
                 items = filteredProjets,
                 key = { projet -> projet.id }
