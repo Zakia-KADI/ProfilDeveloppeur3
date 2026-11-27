@@ -63,3 +63,13 @@ les identifiants des favoris et la liste des projets affichés.
 
 J'utilise la fonction copy() pour modifier un état
 tout en conservant les autres.
+
+### Fonctionnalité 8 - Utilisation de StateFlow
+
+J'ai remplacé mutableStateOf dans le ViewModel par StateFlow.
+
+J'utilise un MutableStateFlow privé pour modifier l'état
+et un StateFlow public pour permettre à l'interface de l'observer.
+
+Grâce à collectAsState(), l'interface est informée des
+changements d'état et se met à jour automatiquement.

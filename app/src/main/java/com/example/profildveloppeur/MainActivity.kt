@@ -30,7 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.profildveloppeur.ui.theme.ProfilDéveloppeurTheme
-
+import androidx.compose.runtime.collectAsState
 data class ProjetUi(
     val id: Int,
     val titre: String,
@@ -72,8 +72,7 @@ class MainActivity : ComponentActivity() {
 
                 val context = LocalContext.current
                 val profilViewModel: ProfilViewModel = viewModel()
-                val uiState = profilViewModel.uiState
-
+                val uiState by profilViewModel.uiState.collectAsState()
                 Scaffold(
                     modifier = Modifier.fillMaxSize()
                 ) { innerPadding ->
