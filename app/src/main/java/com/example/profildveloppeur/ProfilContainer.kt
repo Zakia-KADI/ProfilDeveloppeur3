@@ -2,7 +2,6 @@ package com.example.profildveloppeur
 
 import android.content.Intent
 import android.net.Uri
-import android.util.Log
 import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -18,9 +17,6 @@ fun ProfilContainer(
 ) {
     val context = LocalContext.current
     val uiState by profilViewModel.uiState.collectAsState()
-
-    Log.d("TEST_CONTAINER", "Container exécuté")
-    Log.d("TEST_CONTAINER", "Recherche : ${uiState.searchQuery}")
 
     ProfilScreen(
         nom = "Zakia Kadi",
@@ -39,10 +35,7 @@ fun ProfilContainer(
         searchQuery = uiState.searchQuery,
         showOnlyFavorites = uiState.showOnlyFavorites,
         favoriteProjectIds = uiState.favoriteProjectIds,
-        onSearchQueryChange = {
-            Log.d("TEST_CONTAINER", "Saisie : $it")
-            profilViewModel.onSearchQueryChange(it)
-        },
+        onSearchQueryChange = profilViewModel::onSearchQueryChange,
         onToggleFavoriteFilter = profilViewModel::onToggleFavoriteFilter,
         onFavoriteClick = profilViewModel::onFavoriteClick,
         onContactClick = {
