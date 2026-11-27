@@ -27,3 +27,20 @@ J'ai choisi d'utiliser un Switch pour activer ou désactiver ce filtre.
 
 La liste se met à jour automatiquement en tenant compte de la
 recherche et des favoris.
+
+### Fonctionnalité 4 - Nombre de projets visibles
+
+J'ai ajouté un compteur permettant d'afficher le nombre de projets
+actuellement visibles.
+
+Ce nombre se met à jour automatiquement en fonction de la recherche
+et du filtre des favoris.
+
+### Fonctionnalité 5 - Gestion d'un état local
+
+J'ai ajouté un bouton permettant d'afficher ou de masquer
+les informations de contact.
+
+J'ai choisi de gérer cet état directement dans le composable
+ContactSection(), car il concerne uniquement cette section
+et n'a pas d'impact sur le reste de l'application.

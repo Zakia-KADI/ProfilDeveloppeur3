@@ -388,6 +388,10 @@ fun ContactSection(
     onContactClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var showContact by rememberSaveable {
+        mutableStateOf(false)
+    }
+
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
@@ -399,33 +403,50 @@ fun ContactSection(
         ) {
             TitreSection(titre = "Contact")
 
-            OutlinedTextField(
-                value = email,
-                onValueChange = {},
-                readOnly = true,
-                label = {
-                    Text(text = "Adresse e-mail")
+            Button(
+                onClick = {
+                    showContact = !showContact
                 },
                 modifier = Modifier.fillMaxWidth()
-            )
-
-            Button(
-                onClick = onContactClick,
-                modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically
+                Text(
+                    text = if (showContact) {
+                        "Masquer les informations de contact"
+                    } else {
+                        "Afficher les informations de contact"
+                    }
+                )
+            }
+
+            if (showContact) {
+                OutlinedTextField(
+                    value = email,
+                    onValueChange = {},
+                    readOnly = true,
+                    label = {
+                        Text(text = "Adresse e-mail")
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Button(
+                    onClick = onContactClick,
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Icon(
-                        painter = painterResource(
-                            id = android.R.drawable.ic_dialog_email
-                        ),
-                        contentDescription = null
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            painter = painterResource(
+                                id = android.R.drawable.ic_dialog_email
+                            ),
+                            contentDescription = null
+                        )
 
-                    Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
 
-                    Text(text = "Me contacter")
+                        Text(text = "Me contacter")
+                    }
                 }
             }
         }
