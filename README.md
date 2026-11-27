@@ -52,3 +52,14 @@ de l'affichage de l'interface.
 
 Le ViewModel gère la recherche, les favoris, le filtre
 et la liste des projets affichés.
+
+### Fonctionnalité 7 - Création du UiState
+
+J'ai créé une classe ProfilUiState pour regrouper les
+différents états de l'écran dans un seul objet.
+
+Cette classe contient la recherche, le filtre des favoris,
+les identifiants des favoris et la liste des projets affichés.
+
+J'utilise la fonction copy() pour modifier un état
+tout en conservant les autres.

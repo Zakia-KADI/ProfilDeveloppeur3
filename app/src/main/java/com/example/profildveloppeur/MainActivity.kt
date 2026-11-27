@@ -72,6 +72,7 @@ class MainActivity : ComponentActivity() {
 
                 val context = LocalContext.current
                 val profilViewModel: ProfilViewModel = viewModel()
+                val uiState = profilViewModel.uiState
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize()
@@ -90,12 +91,12 @@ class MainActivity : ComponentActivity() {
                             "Git / GitHub"
                         ),
                         email = "z.kadi@myskolae.fr",
-                        projets = profilViewModel.filteredProjets,
-                        searchQuery = profilViewModel.searchQuery,
+                        projets = uiState.filteredProjets,
+                        searchQuery = uiState.searchQuery,
                         onSearchQueryChange = profilViewModel::onSearchQueryChange,
-                        showOnlyFavorites = profilViewModel.showOnlyFavorites,
+                        showOnlyFavorites = uiState.showOnlyFavorites,
                         onToggleFavoriteFilter = profilViewModel::onToggleFavoriteFilter,
-                        favoriteProjectIds = profilViewModel.favoriteProjectIds,
+                        favoriteProjectIds = uiState.favoriteProjectIds,
                         onFavoriteClick = profilViewModel::onFavoriteClick,
                         onContactClick = {
                             val intent = Intent(Intent.ACTION_SENDTO).apply {
