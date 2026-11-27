@@ -17,3 +17,13 @@ J'ai choisi l'étoile, car elle me semble plus adaptée à un portfolio professi
 
 L'étoile est vide lorsque le projet n'est pas favori et devient remplie
 en jaune lorsqu'il est ajouté aux favoris.
+
+### Fonctionnalité 3 - Filtre des favoris
+
+J'ai ajouté un filtre permettant d'afficher tous les projets ou
+uniquement les projets marqués comme favoris.
+
+J'ai choisi d'utiliser un Switch pour activer ou désactiver ce filtre.
+
+La liste se met à jour automatiquement en tenant compte de la
+recherche et des favoris.

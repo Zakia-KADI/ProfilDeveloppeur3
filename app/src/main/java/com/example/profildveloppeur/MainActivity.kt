@@ -146,6 +146,10 @@ fun ProfilScreen(
         mutableStateOf(arrayListOf<Int>())
     }
 
+    var showOnlyFavorites by rememberSaveable {
+        mutableStateOf(false)
+    }
+
     fun toggleFavorite(projectId: Int) {
         favoriteProjectIds = if (favoriteProjectIds.contains(projectId)) {
             ArrayList(favoriteProjectIds - projectId)
@@ -154,11 +158,23 @@ fun ProfilScreen(
         }
     }
 
-    val filteredProjets = remember(projets, searchQuery) {
+    val filteredProjets = remember(
+        projets,
+        searchQuery,
+        showOnlyFavorites,
+        favoriteProjectIds
+    ) {
         projets.filter { projet ->
-            projet.titre.contains(searchQuery, ignoreCase = true) ||
-                    projet.technologies.contains(searchQuery, ignoreCase = true) ||
-                    projet.description.contains(searchQuery, ignoreCase = true)
+
+            val matchesSearch =
+                projet.titre.contains(searchQuery, ignoreCase = true) ||
+                        projet.technologies.contains(searchQuery, ignoreCase = true) ||
+                        projet.description.contains(searchQuery, ignoreCase = true)
+
+            val matchesFavorites =
+                !showOnlyFavorites || favoriteProjectIds.contains(projet.id)
+
+            matchesSearch && matchesFavorites
         }
     }
 
@@ -207,6 +223,27 @@ fun ProfilScreen(
                     },
                     modifier = Modifier.fillMaxWidth()
                 )
+            }
+
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        text = "Favoris uniquement",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+
+                    Switch(
+                        checked = showOnlyFavorites,
+                        onCheckedChange = { newValue ->
+                            showOnlyFavorites = newValue
+                        }
+                    )
+                }
             }
 
             items(
