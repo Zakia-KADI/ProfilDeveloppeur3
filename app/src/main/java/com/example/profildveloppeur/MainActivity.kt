@@ -200,7 +200,7 @@ fun ProfilScreen(
                 )
             }
 
-            item {
+            item(key = "contact") {
                 ContactSection(
                     email = email,
                     onContactClick = onContactClick
@@ -397,8 +397,8 @@ fun TitreSection(
 
 @Preview(
     showBackground = true,
-    name = "Profil - Theme clair",
-    heightDp = 1200
+    name = "Profil - Etat initial",
+    heightDp = 1500
 )
 @Composable
 fun ProfilLightPreview() {
@@ -430,8 +430,8 @@ fun ProfilLightPreview() {
 
 @Preview(
     showBackground = true,
-    name = "Profil - Theme sombre",
-    heightDp = 1200
+    name = "Profil - Recherche et favoris",
+    heightDp = 1500
 )
 @Composable
 fun ProfilDarkPreview() {
@@ -449,10 +449,12 @@ fun ProfilDarkPreview() {
                 "Git / GitHub"
             ),
             email = "z.kadi@myskolae.fr",
-            projets = sampleProjets(),
-            searchQuery = "",
-            showOnlyFavorites = false,
-            favoriteProjectIds = emptyList(),
+            projets = sampleProjets().filter {
+                it.id == 1 || it.id == 2
+            },
+            searchQuery = "Kotlin",
+            showOnlyFavorites = true,
+            favoriteProjectIds = listOf(1, 2),
             onSearchQueryChange = {},
             onToggleFavoriteFilter = {},
             onFavoriteClick = {},
