@@ -142,6 +142,18 @@ fun ProfilScreen(
         mutableStateOf("")
     }
 
+    var favoriteProjectIds by rememberSaveable {
+        mutableStateOf(arrayListOf<Int>())
+    }
+
+    fun toggleFavorite(projectId: Int) {
+        favoriteProjectIds = if (favoriteProjectIds.contains(projectId)) {
+            ArrayList(favoriteProjectIds - projectId)
+        } else {
+            ArrayList(favoriteProjectIds + projectId)
+        }
+    }
+
     val filteredProjets = remember(projets, searchQuery) {
         projets.filter { projet ->
             projet.titre.contains(searchQuery, ignoreCase = true) ||
@@ -202,7 +214,11 @@ fun ProfilScreen(
                 key = { projet -> projet.id }
             ) { projet ->
                 ProjetCard(
-                    projet = projet
+                    projet = projet,
+                    isFavorite = favoriteProjectIds.contains(projet.id),
+                    onFavoriteClick = {
+                        toggleFavorite(projet.id)
+                    }
                 )
             }
 
@@ -459,6 +475,8 @@ fun CompetenceCard(
 @Composable
 fun ProjetCard(
     projet: ProjetUi,
+    isFavorite: Boolean,
+    onFavoriteClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -474,11 +492,30 @@ fun ProjetCard(
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
-            Text(
-                text = projet.titre,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = projet.titre,
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+
+                IconButton(
+                    onClick = onFavoriteClick
+                ) {
+                    Text(
+                        text = if (isFavorite) "★" else "☆",
+                        style = MaterialTheme.typography.headlineMedium,
+                        color = if (isFavorite) {
+                            Color(0xFFFFB300)
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        }
+                    )
+                }
+            }
 
             Spacer(modifier = Modifier.height(4.dp))
 
