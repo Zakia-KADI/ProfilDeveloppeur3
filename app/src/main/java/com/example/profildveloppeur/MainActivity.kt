@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,7 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.profildveloppeur.ui.theme.ProfilDéveloppeurTheme
-import androidx.compose.runtime.collectAsState
+
 data class ProjetUi(
     val id: Int,
     val titre: String,
@@ -73,6 +74,7 @@ class MainActivity : ComponentActivity() {
                 val context = LocalContext.current
                 val profilViewModel: ProfilViewModel = viewModel()
                 val uiState by profilViewModel.uiState.collectAsState()
+
                 Scaffold(
                     modifier = Modifier.fillMaxSize()
                 ) { innerPadding ->
@@ -92,10 +94,10 @@ class MainActivity : ComponentActivity() {
                         email = "z.kadi@myskolae.fr",
                         projets = uiState.filteredProjets,
                         searchQuery = uiState.searchQuery,
-                        onSearchQueryChange = profilViewModel::onSearchQueryChange,
                         showOnlyFavorites = uiState.showOnlyFavorites,
-                        onToggleFavoriteFilter = profilViewModel::onToggleFavoriteFilter,
                         favoriteProjectIds = uiState.favoriteProjectIds,
+                        onSearchQueryChange = profilViewModel::onSearchQueryChange,
+                        onToggleFavoriteFilter = profilViewModel::onToggleFavoriteFilter,
                         onFavoriteClick = profilViewModel::onFavoriteClick,
                         onContactClick = {
                             val intent = Intent(Intent.ACTION_SENDTO).apply {
@@ -142,15 +144,15 @@ fun ProfilScreen(
     description: String,
     competences: List<String>,
     email: String,
+    projets: List<ProjetUi>,
+    searchQuery: String,
+    showOnlyFavorites: Boolean,
+    favoriteProjectIds: List<Int>,
+    onSearchQueryChange: (String) -> Unit,
+    onToggleFavoriteFilter: () -> Unit,
+    onFavoriteClick: (Int) -> Unit,
     onContactClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    projets: List<ProjetUi> = sampleProjets(),
-    searchQuery: String = "",
-    onSearchQueryChange: (String) -> Unit = {},
-    showOnlyFavorites: Boolean = false,
-    onToggleFavoriteFilter: () -> Unit = {},
-    favoriteProjectIds: List<Int> = emptyList(),
-    onFavoriteClick: (Int) -> Unit = {}
+    modifier: Modifier = Modifier
 ) {
     Surface(
         modifier = modifier.fillMaxSize(),
@@ -459,6 +461,13 @@ fun ProfilLightPreview() {
                 "Git / GitHub"
             ),
             email = "z.kadi@myskolae.fr",
+            projets = sampleProjets(),
+            searchQuery = "",
+            showOnlyFavorites = false,
+            favoriteProjectIds = emptyList(),
+            onSearchQueryChange = {},
+            onToggleFavoriteFilter = {},
+            onFavoriteClick = {},
             onContactClick = {}
         )
     }
@@ -485,6 +494,13 @@ fun ProfilDarkPreview() {
                 "Git / GitHub"
             ),
             email = "z.kadi@myskolae.fr",
+            projets = sampleProjets(),
+            searchQuery = "",
+            showOnlyFavorites = false,
+            favoriteProjectIds = emptyList(),
+            onSearchQueryChange = {},
+            onToggleFavoriteFilter = {},
+            onFavoriteClick = {},
             onContactClick = {}
         )
     }
